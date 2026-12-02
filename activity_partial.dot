@@ -1,0 +1,35 @@
+digraph G {
+    graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.25, ranksep=0.35];
+    node [shape=box, style="rounded,filled", fontname="Times New Roman", fontsize=11, color="#2F5597", fillcolor="#EAF2F8", margin="0.12,0.08"];
+    edge [fontname="Times New Roman", fontsize=9, color="#555555"];
+    
+    start [label="Начало", shape=oval, fillcolor="#E2F0D9", color="#548235"];
+    end [label="Завершение", shape=oval, fillcolor="#FCE4D6", color="#C65911"];
+    
+    // Параллелограмм для получения данных — как положено в Activity-диаграмме
+    n1 [label="Получить комнату и интервал", shape=parallelogram, fillcolor="#D8BFD8", color="#6A0DAD"];
+    
+    // Раскрытый TODO A1 — три конкретные проверки интервала
+    n2a [label="Проверить end.isAfter(start)", fillcolor="#FFF9C4", color="#F9A825"];
+    n2b [label="Вычислить длительность; проверить 45 мин ≤ длительность ≤ 8 ч", fillcolor="#FFF9C4", color="#F9A825"];
+    n2c [label="Проверить start ≥ clockNow", fillcolor="#FFF9C4", color="#F9A825"];
+    
+    n3 [label="Найти существующие бронирования комнаты", shape=box, fillcolor="#BBDEFB", color="#1565C0"];
+    n4 [label="Проверить пересечение с каждым интервалом", shape=box, fillcolor="#BBDEFB", color="#1565C0"];
+    
+    n5 [label="Есть конфликт", shape=diamond, fillcolor="#FFEB3B", color="#F57F00"];
+    n6 [label="Создать Booking", shape=box, fillcolor="#BBDEFB", color="#1565C0"];
+    n7 [label="Вернуть конфликт с id бронирования", shape=box, fillcolor="#BBDEFB", color="#1565C0"];
+    
+    start -> n1;
+    n1 -> n2a;
+    n2a -> n2b;
+    n2b -> n2c;
+    n2c -> n3;
+    n3 -> n4;
+    n4 -> n5;
+    n5 -> n7 [label="да"];
+    n5 -> n6 [label="нет"];
+    n6 -> end;
+    n7 -> end;
+}
